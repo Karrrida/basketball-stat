@@ -1,0 +1,20 @@
+.wrapper {
+  margin: auto;
+}
+
+.gameboard {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.score {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+
+  & > .scoreText {
+    font-size: 22px;
+    color: orange;
+  }
+}

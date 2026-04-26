@@ -1,11 +1,37 @@
 import { create } from 'zustand'
 
+export type GameEvent = {
+  id: string
+  team: 'A' | 'B'
+  shootType: 'free' | '2pt' | '3pt'
+  points: number
+  createdAt: number
+}
+
 type ScoreState = {
-    score: number
-    increaseScore: () => void
+  events: GameEvent[]
+
+  addEvent: (event: Omit<GameEvent, 'id' | 'createdAt'>) => void
+  undo: () => void
 }
 
 export const useScore = create<ScoreState>((set) => ({
-  score: 0,
-  increaseScore: () => set((state: { score: number }) => ({ score: state.score + 1 })),
+  events: [],
+
+  addEvent: (event) =>
+    set((state) => ({
+      events: [
+        ...state.events,
+        {
+          ...event,
+          id: crypto.randomUUID(),
+          createdAt: Date.now(),
+        },
+      ],
+    })),
+
+  undo: () =>
+    set((state) => ({
+      events: state.events.slice(0, -1),
+    })),
 }))
